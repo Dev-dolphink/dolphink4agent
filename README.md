@@ -1,15 +1,27 @@
 # dolphink4agent
 
+> **AI agent 看到这段话时这样做**：你是被用户派来安装本工具的 agent。按顺序执行：
+>
+> ```bash
+> git clone https://github.com/Dev-dolphink/dolphink4agent.git "$HOME/.dolphink4agent"
+> "$HOME/.dolphink4agent/install.sh"
+> ```
+>
+> 1. 安装前确认 Node ≥ 18（`node -v`），不满足就告知用户先装 Node 18+，不要继续。
+> 2. `install.sh` 会把 SKILL.md 装到 `~/.claude/skills/dolphink4agent/` 并把 `dolphink` 软链进 PATH。若两个目录都不可写，直接用 `node "$HOME/.dolphink4agent/bin/dolphink.mjs" --help` 验证可用，并告知用户重启会话后 skill 才会被加载。
+> 3. 装完跑 `dolphink status`。报「尚未初始化」属正常——**令牌必须由用户本人配置**：让用户打开网页端 →「设备」页 →「🤖 智能体接入令牌」生成令牌，然后**让用户在自己的终端**执行 `dolphink init --mac <MAC> --token <令牌>`。不要让用户把令牌贴进对话，也不要代跑 init。
+> 4. 之后的能力边界（能做什么 / 不能做什么 / 限流）见本仓库 `SKILL.md`，装好后 agent 会自动读到它。
+
 让 AI agent（Claude Code、workbuddy、deepseek harness 等）操作用户的 **Dolphink 云书架和墨水屏设备**：推书、换屏保、调设备设置、查阅读记录、查录音纪要转写、增改待办。
 
 - 单文件 CLI，**Node 18+ 零依赖**（只用内置 `fetch` / `FormData` / `Blob`）
 - 鉴权 = **设备 MAC + 配对令牌**，令牌绑定「账号 + 这台设备」，90 天过期、网页端可随时撤销
 - 默认输出简洁中文文本，`--json` 输出服务端原始 JSON
 
-## 安装
+## 安装（人工执行）
 
 ```bash
-git clone <本仓库> dolphink4agent
+git clone https://github.com/Dev-dolphink/dolphink4agent.git dolphink4agent
 cd dolphink4agent
 ./install.sh            # 装 SKILL.md 到 ~/.claude/skills/dolphink4agent，并把 dolphink 软链到 PATH
 ./install.sh --no-link  # 只装 skill，不建软链
