@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* dolphink-shelf CLI —— Node 18+ 零依赖（内置 fetch/FormData/Blob）。
+/* dolphink4agent CLI —— Node 18+ 零依赖（内置 fetch/FormData/Blob）。
    所有请求带 X-Device-Mac + Authorization: Bearer <配对令牌>；令牌是全权凭证，不要打印到日志或贴进对话。 */
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -597,7 +597,7 @@ async function cmdTodos(cfg, sub, pos) {
 }
 
 /* ---------- 入口 ---------- */
-const USAGE = `dolphink-shelf ${VERSION} —— 用命令行操作 Dolphink 云书架与设备
+const USAGE = `dolphink4agent ${VERSION} —— 用命令行操作 Dolphink 云书架与设备
 
 用法：dolphink [--json] <命令>
 
@@ -638,7 +638,7 @@ const USAGE = `dolphink-shelf ${VERSION} —— 用命令行操作 Dolphink 云�
 async function main() {
   const { flags, pos } = parseArgs(process.argv.slice(2));
   JSON_OUT = flags.json === true;
-  if (flags.version) return out(`dolphink-shelf ${VERSION}`);
+  if (flags.version) return out(`dolphink4agent ${VERSION}`);
   const group = pos.shift();
   if (!group || flags.help || group === 'help') return out(USAGE);
 

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# 安装 dolphink-shelf：SKILL.md 装到 ~/.claude/skills/dolphink-shelf，CLI 软链到 PATH。
+# 安装 dolphink4agent：SKILL.md 装到 ~/.claude/skills/dolphink4agent，CLI 软链到 PATH。
 # 用法：./install.sh [--no-link]
 set -euo pipefail
 
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SKILLS_DIR="${CLAUDE_SKILLS_DIR:-$HOME/.claude/skills}"
-SKILL_DIR="$SKILLS_DIR/dolphink-shelf"
+SKILL_DIR="$SKILLS_DIR/dolphink4agent"
 
 if ! command -v node >/dev/null 2>&1; then
   echo "未找到 node，需要 Node 18 或更高版本。" >&2

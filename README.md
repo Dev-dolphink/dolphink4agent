@@ -1,4 +1,4 @@
-# dolphink-shelf
+# dolphink4agent
 
 让 AI agent（Claude Code、workbuddy、deepseek harness 等）操作用户的 **Dolphink 云书架和墨水屏设备**：推书、换屏保、调设备设置、查阅读记录、查录音纪要转写、增改待办。
 
@@ -9,9 +9,9 @@
 ## 安装
 
 ```bash
-git clone <本仓库> dolphink-shelf
-cd dolphink-shelf
-./install.sh            # 装 SKILL.md 到 ~/.claude/skills/dolphink-shelf，并把 dolphink 软链到 PATH
+git clone <本仓库> dolphink4agent
+cd dolphink4agent
+./install.sh            # 装 SKILL.md 到 ~/.claude/skills/dolphink4agent，并把 dolphink 软链到 PATH
 ./install.sh --no-link  # 只装 skill，不建软链
 ```
 
@@ -79,7 +79,7 @@ MAC 是公开标识，泄露就能往书架塞文件、打满磁盘、堵 OCR �
 整本 OCR 要占慢速通道（可达小时级），所以必须由用户在网页端确认后才入队。agent 通道遇到扫描版 PDF 直接返回 422，不入库、不留残留文件。
 
 **`books push --title` 改了书名吗？**
-书名默认取文件名（去扩展名，前 20 字）。`--title` 会随请求发给服务端，是否采用取决于服务端实现。
+书名默认取文件名（去扩展名，前 20 字）。带 `--title` 时服务端采用它作为书名，同样截到前 20 字。
 
 ## 服务端接口约定
 
