@@ -1,5 +1,10 @@
 ---
 name: dolphink4agent
+slug: dolphink4agent
+displayName: dolphink4agent
+version: 1.0.0
+summary: 让 AI agent 操作 Dolphink 云书架和墨水屏设备：推书、换屏保、调设备设置、查阅读记录与录音纪要、管理待办。
+license: MIT
 description: 操作 Dolphink 云书架和墨水屏设备——推书/推纯文本、看书架与转换进度、换屏保（模式/图片/广场一键设置）、改设备设置（音量/晃动翻页/自动关机/全刷页数/城市）、查阅读统计、查录音纪要与转写全文、增改待办。当用户提到书架、推书、屏保、设备音量、阅读记录、录音纪要、待办，且涉及 Dolphink / 海豚伴读设备时使用。
 ---
 
